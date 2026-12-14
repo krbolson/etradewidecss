@@ -7,9 +7,11 @@
 @license        CC0-1.0
 ==/UserStyle== */
 
+@-moz-document url-prefix("https://us.etrade.com/etx/pxy/portfolios/positions") {
+
 /*
     E*TRADE Wide Portfolio - a CSS snippet
-    for URLs starting with "https://etrade.com"
+    for URLs starting with "https://us.etrade.com/etx/pxy/portfolios/positions"
 
     E*TRADE's default portfolio view can be annoying when it
     clips dollars, quantities, percentages, and ticker symbols
@@ -20,7 +22,6 @@
     Public domain
 */
 
-@-moz-document url-prefix("https://etrade.com") {
 
     /* --- 1. Expand main page containers to full screen width --- */
     .container,
