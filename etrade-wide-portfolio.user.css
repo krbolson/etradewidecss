@@ -1,0 +1,120 @@
+/* ==UserStyle==
+@name           E*TRADE Wide Portfolio View
+@namespace      https://github.com/krbolson/etradewidecss
+@version        1.0.0
+@description    Expands E*TRADE's Positions table across 1600px+ displays and eliminates numeric ellipsis clipping.
+@author         Keith R Bolson (with Gemini and Stylus)
+@license        CC0-1.0
+==/UserStyle== */
+
+/*
+    E*TRADE Wide Portfolio - a CSS snippet
+    for URLs starting with "https://etrade.com"
+
+    E*TRADE's default portfolio view can be annoying when it
+    clips dollars, quantities, percentages, and ticker symbols
+    and only uses 1200 pixels of a 1600+ pixel wide window.
+
+    Keith R Bolson (with Gemini and Stylus) 14-Dec-2026
+    To my knowledge, this script can cause no harm or fault.
+    Public domain
+*/
+
+@-moz-document url-prefix("https://etrade.com") {
+
+    /* --- 1. Expand main page containers to full screen width --- */
+    .container,
+    .container-fluid,
+    .et-main-container,
+    #main-content,
+    [class*="PageContainer"],
+    [class*="PortfolioContainer"] {
+        max-width: 98vw !important;
+        width: 98vw !important;
+        margin-left: auto !important;
+        margin-right: auto !important;
+    }
+
+    [class*="table-responsive"],
+    [class*="TableWrapper"],
+    table {
+        max-width: 100% !important;
+        width: 100% !important;
+        table-layout: auto !important;
+    }
+
+    th, td {
+        white-space: nowrap !important;
+    }
+
+    /* --- 2. Visual indicator: Centered badge 160px from top --- */
+    body::after {
+        content: "WIDE CSS for E*TRADE ACTIVE";
+        position: fixed;
+        top: 160px;
+        left: 50%;
+        transform: translateX(-50%);
+        text-align: center;
+        background-color: #2e7d32;
+        color: #ffffff;
+        font-size: 16px;
+        font-weight: bold;
+        padding: 3px 8px;
+        border-radius: 4px;
+        z-index: 999999;
+        pointer-events: none;
+    }
+
+    /* --- 3. Widen Column 0 (Symbol) to 320px --- */
+    #hC0,
+    div:has(> [id^="symbolContent"]),
+    div:has(> div > [id^="symbolContent"]) {
+        width: 320px !important;
+        min-width: 320px !important;
+        max-width: 320px !important;
+        flex: 0 0 320px !important;
+    }
+
+    /* --- 4. Set Columns 2 and 8 to 150px wide --- */
+    #hC2, [id^="c"][id$="_2"][role="gridcell"],
+    #hC8, [id^="c"][id$="_8"][role="gridcell"] {
+        width: 150px !important;
+        min-width: 150px !important;
+        max-width: 150px !important;
+        flex: 0 0 150px !important;
+    }
+
+    /* --- 5. Set Columns 5 and 6 to 100px wide --- */
+    #hC5, [id^="c"][id$="_5"][role="gridcell"],
+    #hC6, [id^="c"][id$="_6"][role="gridcell"] {
+        width: 100px !important;
+        min-width: 100px !important;
+        max-width: 100px !important;
+        flex: 0 0 100px !important;
+    }
+
+    /* --- 6. Set Columns 9 and 10 to 135px wide --- */
+    #hC9, [id^="c"][id$="_9"][role="gridcell"],
+    #hC10, [id^="c"][id$="_10"][role="gridcell"] {
+        width: 135px !important;
+        min-width: 135px !important;
+        max-width: 135px !important;
+        flex: 0 0 135px !important;
+    }
+
+    /* --- 7. Eliminate "..." truncation & tighten inner cell padding --- */
+    [role="columnheader"][id^="hC"],
+    [role="gridcell"][id^="c"] {
+        padding-left: 6px !important;
+        padding-right: 6px !important;
+        text-overflow: clip !important;
+        overflow: visible !important;
+    }
+
+    [role="gridcell"][id^="c"] *,
+    [role="columnheader"][id^="hC"] * {
+        text-overflow: clip !important;
+        max-width: none !important;
+    }
+
+}
